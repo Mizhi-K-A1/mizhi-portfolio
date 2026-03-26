@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mizhi K A | Professional Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="logo">MIZHI K A.</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header id="home">
+        <div class="hero-content" data-aos="fade-in" data-aos-duration="1500">
+            <h1>Mizhi K A</h1>
+            <p>Software Professional & Certified Developer</p>
+            <a href="#certifications" class="btn btn-primary">View Credentials</a>
+        </div>
+    </header>
+
+    <section id="certifications" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Professional Certifications</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Official documentation of technical proficiencies and completed training.</p>
+            
+            <div class="cert-grid">
+                <div class="cert-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="cert-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    </div>
+                    <h3>Infosys Certifications</h3>
+                    <p>Comprehensive training records and technical certifications awarded through Infosys.</p>
+                    <a href="assets/infosys-certs.pdf" target="_blank" class="btn btn-outline">View Infosys PDF &rarr;</a>
+                </div>
+
+                <div class="cert-card" data-aos="fade-up" data-aos-delay="250">
+                    <div class="cert-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+                    </div>
+                    <h3>Qlik Certifications</h3>
+                    <p>Credentials demonstrating proficiency in Qlik data analytics and business intelligence platforms.</p>
+                    <a href="assets/qlik-certs.pdf" target="_blank" class="btn btn-outline">View Qlik PDF &rarr;</a>
+                </div>
+
+                <div class="cert-card" data-aos="fade-up" data-aos-delay="350">
+                    <div class="cert-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    </div>
+                    <h3>Node.js Certification</h3>
+                    <p>Specialized certification verifying expertise in server-side JavaScript and backend development.</p>
+                    <a href="assets/nodejs-cert.pdf" target="_blank" class="btn btn-outline">View Node.js PDF &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="container contact-container">
+            <div class="contact-header" data-aos="fade-up">
+                <h2>Get In Touch</h2>
+                <p>Please fill out the form below for professional inquiries or opportunities.</p>
+            </div>
+            
+            <div class="form-wrapper" data-aos="fade-up" data-aos-delay="150">
+                <form id="contactForm">
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" id="submitBtn" class="btn btn-primary w-100">Submit Message</button>
+                    <p id="responseMsg" class="response-msg"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Mizhi K A. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        // 1. Initialize AOS Animations
+        AOS.init({ duration: 800, once: true, offset: 50 });
+
+        // 2. Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // 3. Handle Contact Form Submission
+        const contactForm = document.getElementById('contactForm');
+        const responseMsg = document.getElementById('responseMsg');
+        const submitBtn = document.getElementById('submitBtn');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault(); 
+                
+                submitBtn.innerText = "Submitting...";
+                submitBtn.disabled = true;
+
+                const formData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    message: document.getElementById('message').value
+                };
+
+                try {
+                    const response = await fetch('/api/contact', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(formData)
+                    });
+
+                    if (response.ok) {
+                        responseMsg.style.color = "#3A506B"; // Professional muted blue success text
+                        responseMsg.innerText = "✓ Thank you. Your message has been received.";
+                        contactForm.reset();
+                    } else {
+                        throw new Error("Failed to send message.");
+                    }
+                } catch (err) {
+                    responseMsg.style.color = "#ef4444"; // Red error text
+                    responseMsg.innerText = "✕ Error connecting to the server. Please try again.";
+                } finally {
+                    submitBtn.innerText = "Submit Message";
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+    </script>
+</body>
+</html>
